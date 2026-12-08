@@ -1,6 +1,16 @@
+:root {
+  --oil-cream: #fbf5ef;
+  --oil-sand: #f2d3ab;
+  --oil-rose: #c69fa5;
+  --oil-plum: #8b6d9c;
+  --oil-indigo: #494d7e;
+  --oil-navy: #272744;
+}
+
 body {
   font-family: "Inter", sans-serif;
-  background: linear-gradient(135deg, #f2f5f3 0%, #e3eae6 100%);
+  color: var(--oil-navy);
+  background: linear-gradient(135deg, #fbf5ef 0%, #f2d3ab 100%);
 }
 
 .heading-font {
@@ -8,13 +18,58 @@ body {
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(251, 245, 239, 0.88);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(139, 109, 156, 0.28);
+  box-shadow: 0 4px 18px rgba(39, 39, 68, 0.04);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .glass-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(44, 62, 53, 0.06);
+  border-color: rgba(73, 77, 126, 0.45);
+  box-shadow: 0 12px 28px rgba(39, 39, 68, 0.09);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--oil-indigo);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .tab-btn {
+    transition: none;
+  }
+
+  .glass-card:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #272744 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .section-block {
+    display: block !important;
+  }
+
+  .glass-card {
+    background: #fbf5ef !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-color: #c69fa5 !important;
+    break-inside: avoid;
+  }
 }

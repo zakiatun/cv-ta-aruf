@@ -28,7 +28,7 @@
 
     <!-- Tailwind CSS v4.0 (Play CDN) -->
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-    
+
     <!-- Google Fonts: Geist & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,32 +41,44 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body
-    class="text-slate-800 antialiased min-h-screen py-10 px-4 sm:px-6 lg:px-8 selection:bg-emerald-100"
+    class="text-[#272744] antialiased min-h-screen py-10 px-4 sm:px-6 lg:px-8 selection:bg-[#f2d3ab] selection:text-[#272744]"
   >
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#494d7e] focus:text-[#fbf5ef] focus:text-sm focus:font-medium no-print"
+    >
+      Lewati ke konten utama
+    </a>
+
     <div class="max-w-4xl mx-auto space-y-8">
       <!-- HEADER & TITLE -->
       <header class="text-center space-y-3 py-6">
         <h1
-          class="heading-font text-4xl sm:text-5xl font-bold tracking-tight text-emerald-900"
+          class="heading-font text-4xl sm:text-5xl font-bold tracking-tight text-[#272744]"
         >
           CV TAARUF - Zakiatun Nufus
         </h1>
-        <div class="h-1 w-20 bg-emerald-600 mx-auto rounded-full"></div>
+        <div
+          class="h-1 w-24 bg-[#494d7e] mx-auto rounded-full"
+          aria-hidden="true"
+        ></div>
       </header>
 
       <!-- DISCLAIMER & CATATAN AWAL -->
-      <div
-        class="bg-amber-50/70 backdrop-blur-md border border-amber-200/60 p-6 rounded-2xl space-y-3 shadow-xs text-center"
+      <section
+        aria-labelledby="heading-disclaimer"
+        class="bg-[#f2d3ab]/55 backdrop-blur-md border border-[#8b6d9c]/35 p-6 rounded-2xl space-y-3 shadow-xs text-center"
       >
         <h2
-          class="heading-font text-sm font-semibold tracking-wider text-amber-800 uppercase"
+          id="heading-disclaimer"
+          class="heading-font text-sm font-semibold tracking-wider text-[#272744] uppercase"
         >
           DISCLAIMER
         </h2>
-        <ul class="space-y-2 text-sm text-amber-900/90 leading-relaxed">
+        <ul class="space-y-2 text-sm text-[#272744] leading-relaxed">
           <li>
-            Seluruh informasi dalam dokumen ini adalah data terbaru per September
-            2026.
+            Seluruh informasi dalam dokumen ini adalah data terbaru per Januari
+            2027.
           </li>
           <li>
             Apa yang tertulis di sini disusun berdasarkan hal-hal yang saya
@@ -81,53 +93,98 @@
             pada tahap berikutnya.
           </li>
         </ul>
+      </section>
+
+      <!-- TABS NAVIGATION & PRINT ACTION -->
+      <div
+        class="no-print flex flex-col sm:flex-row items-center justify-center gap-3"
+      >
+        <nav
+          aria-label="Navigasi bagian CV"
+          class="w-full sm:w-auto flex justify-center"
+        >
+          <div
+            role="tablist"
+            aria-label="Filter bagian CV"
+            class="flex flex-wrap justify-center gap-1.5 p-1.5 bg-[#f2d3ab]/65 border border-[#8b6d9c]/30 rounded-xl"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="sec-biodata sec-karakter sec-visi"
+              tabindex="0"
+              onclick="switchTab('all')"
+              id="btn-all"
+              class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 bg-[#494d7e] text-[#fbf5ef] shadow-xs cursor-pointer"
+            >
+              Semua Data
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="sec-biodata"
+              tabindex="-1"
+              onclick="switchTab('biodata')"
+              id="btn-biodata"
+              class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-[#272744] hover:bg-[#fbf5ef]/75 hover:text-[#494d7e] cursor-pointer"
+            >
+              I. Biodata
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="sec-karakter"
+              tabindex="-1"
+              onclick="switchTab('karakter')"
+              id="btn-karakter"
+              class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-[#272744] hover:bg-[#fbf5ef]/75 hover:text-[#494d7e] cursor-pointer"
+            >
+              II &amp; III. Karakter &amp; Agama
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="sec-visi"
+              tabindex="-1"
+              onclick="switchTab('visi')"
+              id="btn-visi"
+              class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-[#272744] hover:bg-[#fbf5ef]/75 hover:text-[#494d7e] cursor-pointer"
+            >
+              IV &amp; V. Visi &amp; Kriteria
+            </button>
+          </div>
+        </nav>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          class="px-4 py-2 text-xs sm:text-sm font-medium rounded-xl bg-[#fbf5ef] border border-[#8b6d9c]/45 text-[#494d7e] hover:bg-[#494d7e] hover:text-[#fbf5ef] transition-colors duration-200 shadow-xs cursor-pointer"
+        >
+          Cetak / Simpan PDF
+        </button>
       </div>
 
-      <!-- TABS NAVIGATION FOR BENTO VIEW -->
-      <nav
-        class="flex flex-wrap justify-center gap-2 p-1.5 bg-slate-200/60 rounded-xl max-w-2xl mx-auto"
-      >
-        <button
-          onclick="switchTab('all')"
-          id="btn-all"
-          class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 bg-white text-emerald-900 shadow-xs"
-        >
-          Semua Data
-        </button>
-        <button
-          onclick="switchTab('biodata')"
-          id="btn-biodata"
-          class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900"
-        >
-          I. Biodata
-        </button>
-        <button
-          onclick="switchTab('karakter')"
-          id="btn-karakter"
-          class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900"
-        >
-          II & III. Karakter & Agama
-        </button>
-        <button
-          onclick="switchTab('visi')"
-          id="btn-visi"
-          class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900"
-        >
-          IV & V. Visi & Kriteria
-        </button>
-      </nav>
-
       <!-- MAIN CONTENT (BENTO SYSTEM) -->
-      <main class="space-y-8">
+      <main id="main-content" class="space-y-8">
         <!-- SECTION I: BIODATA PRIBADI -->
-        <section id="sec-biodata" class="section-block space-y-6">
-          <div class="flex items-center gap-3 border-b border-slate-300 pb-2">
+        <section
+          id="sec-biodata"
+          aria-labelledby="heading-biodata"
+          class="section-block space-y-6"
+        >
+          <div class="flex items-center gap-3 border-b border-[#8b6d9c]/40 pb-2">
             <span
-              class="text-xs font-bold px-2.5 py-1 bg-emerald-800 text-emerald-50 rounded-md tracking-wider"
+              class="text-xs font-bold px-2.5 py-1 bg-[#494d7e] text-[#fbf5ef] rounded-md tracking-wider"
+              aria-hidden="true"
               >I</span
             >
             <h2
-              class="heading-font text-xl font-bold tracking-tight text-slate-900"
+              id="heading-biodata"
+              class="heading-font text-xl font-bold tracking-tight text-[#272744]"
             >
               BIODATA PRIBADI
             </h2>
@@ -137,52 +194,53 @@
             <!-- Profil Utama -->
             <div class="glass-card p-6 rounded-2xl space-y-4">
               <h3
-                class="heading-font font-semibold text-emerald-800 border-b border-slate-200 pb-1.5 text-sm uppercase tracking-wider"
+                class="heading-font font-semibold text-[#494d7e] border-b border-[#c69fa5]/50 pb-1.5 text-sm uppercase tracking-wider"
               >
-                Profil Utama & Data Diri
+                Profil Utama &amp; Data Diri
               </h3>
               <ul class="space-y-2.5 text-sm">
                 <li class="flex flex-col">
-                  <span class="text-xs text-slate-500 font-medium"
+                  <span class="text-xs text-[#494d7e] font-medium"
                     >Tempat, Tanggal Lahir</span
-                  ><span class="font-medium text-slate-900"
+                  ><span class="font-medium text-[#272744]"
                     >Pekon Balak, 15 Juli 1997</span
                   >
                 </li>
                 <li class="flex flex-col">
-                  <span class="text-xs text-slate-500 font-medium">Agama</span
-                  ><span class="font-medium text-slate-900">Islam</span>
+                  <span class="text-xs text-[#494d7e] font-medium">Agama</span
+                  ><span class="font-medium text-[#272744]">Islam</span>
                 </li>
                 <li class="flex flex-col">
-                  <span class="text-xs text-slate-500 font-medium">Suku</span
-                  ><span class="font-medium text-slate-900">Jawa</span>
+                  <span class="text-xs text-[#494d7e] font-medium">Suku</span
+                  ><span class="font-medium text-[#272744]">Jawa</span>
                 </li>
                 <li class="flex flex-col">
-                  <span class="text-xs text-slate-500 font-medium"
+                  <span class="text-xs text-[#494d7e] font-medium"
                     >Status Pernikahan</span
-                  ><span class="font-medium text-slate-900"
+                  ><span class="font-medium text-[#272744]"
                     >Belum Pernah Menikah</span
                   >
                 </li>
                 <li class="flex flex-col">
-                  <span class="text-xs text-slate-500 font-medium">Anak ke</span
-                  ><span class="font-medium text-slate-900"
+                  <span class="text-xs text-[#494d7e] font-medium"
+                    >Anak ke</span
+                  ><span class="font-medium text-[#272744]"
                     >4 dari 4 bersaudara</span
                   >
                 </li>
                 <li class="flex flex-col">
-                  <span class="text-xs text-slate-500 font-medium"
+                  <span class="text-xs text-[#494d7e] font-medium"
                     >Domisili Saat Ini</span
                   >
-                  <span class="text-xs mt-1 text-slate-700"
-                    ><strong class="text-slate-900"
+                  <span class="text-xs mt-1 text-[#272744] leading-relaxed"
+                    ><strong class="text-[#272744]"
                       >Hari Kerja (Weekday):</strong
                     >
                     Kelurahan Tekad, Kecamatan Pulau Panggung, Kabupaten
                     Tanggamus, Provinsi Lampung.</span
                   >
-                  <span class="text-xs mt-0.5 text-slate-700"
-                    ><strong class="text-slate-900"
+                  <span class="text-xs mt-0.5 text-[#272744] leading-relaxed"
+                    ><strong class="text-[#272744]"
                       >Akhir Pekan (Weekend):</strong
                     >
                     Kelurahan Pekon Balak, Kecamatan Wonosobo, Kabupaten
@@ -198,52 +256,55 @@
             >
               <div class="space-y-4">
                 <h3
-                  class="heading-font font-semibold text-emerald-800 border-b border-slate-200 pb-1.5 text-sm uppercase tracking-wider"
+                  class="heading-font font-semibold text-[#494d7e] border-b border-[#c69fa5]/50 pb-1.5 text-sm uppercase tracking-wider"
                 >
-                  Kontak & Media Sosial
+                  Kontak &amp; Media Sosial
                 </h3>
                 <ul class="space-y-2 text-sm">
                   <li
-                    class="flex justify-between items-center py-1 border-b border-slate-100"
+                    class="flex justify-between items-center py-1 border-b border-[#c69fa5]/35"
                   >
-                    <span class="text-slate-500">Kontak Pribadi</span
-                    ><span class="font-mono font-medium text-slate-900"
+                    <span class="text-[#494d7e]">Kontak Pribadi</span
+                    ><span class="font-mono font-medium text-[#272744]"
                       >081273790050</span
                     >
                   </li>
-                  <li class="space-y-1 py-1 border-b border-slate-100">
-                    <span class="text-slate-500 block"
+                  <li class="space-y-1 py-1 border-b border-[#c69fa5]/35">
+                    <span class="text-[#494d7e] block"
                       >Kontak Wasilah (Keluarga)</span
                     >
-                    <span class="font-mono text-xs block text-slate-800"
+                    <span class="font-mono text-xs block text-[#272744]"
                       >0852-6833-3050 <br />
                       (Mas Duwi/Mba Yeti - Kakak Kandung/Kakak Ipar)</span
                     >
                   </li>
                   <li class="flex justify-between items-center pt-2">
-                    <span class="text-slate-500">Instagram</span
+                    <span class="text-[#494d7e]">Instagram</span
                     ><a
                       href="https://www.instagram.com/za.kiatun/"
                       target="_blank"
-                      class="font-medium text-emerald-700 hover:underline text-xs"
+                      rel="noopener noreferrer"
+                      class="font-medium text-[#494d7e] hover:text-[#272744] underline decoration-[#8b6d9c]/60 underline-offset-2 text-xs"
                       >za.kiatun</a
                     >
                   </li>
                   <li class="flex justify-between items-center">
-                    <span class="text-slate-500">Facebook</span
+                    <span class="text-[#494d7e]">Facebook</span
                     ><a
                       href="https://web.facebook.com/zakia.saya"
                       target="_blank"
-                      class="font-medium text-emerald-700 hover:underline text-xs"
+                      rel="noopener noreferrer"
+                      class="font-medium text-[#494d7e] hover:text-[#272744] underline decoration-[#8b6d9c]/60 underline-offset-2 text-xs"
                       >zakia.saya</a
                     >
                   </li>
                   <li class="flex justify-between items-center">
-                    <span class="text-slate-500">LinkedIn</span
+                    <span class="text-[#494d7e]">LinkedIn</span
                     ><a
                       href="https://www.linkedin.com/in/zakiatunnufus/"
                       target="_blank"
-                      class="font-medium text-emerald-700 hover:underline text-xs"
+                      rel="noopener noreferrer"
+                      class="font-medium text-[#494d7e] hover:text-[#272744] underline decoration-[#8b6d9c]/60 underline-offset-2 text-xs"
                       >zakiatunnufus</a
                     >
                   </li>
@@ -254,50 +315,50 @@
             <!-- Pekerjaan & Profesi -->
             <div class="glass-card p-6 rounded-2xl space-y-4">
               <h3
-                class="heading-font font-semibold text-emerald-800 border-b border-slate-200 pb-1.5 text-sm uppercase tracking-wider"
+                class="heading-font font-semibold text-[#494d7e] border-b border-[#c69fa5]/50 pb-1.5 text-sm uppercase tracking-wider"
               >
-                Riwayat Pekerjaan & Profesi
+                Riwayat Pekerjaan &amp; Profesi
               </h3>
               <ul class="space-y-2.5 text-sm">
-                <li class="flex justify-between items-start">
-                  <span class="text-slate-500">Profesi / Jabatan</span
-                  ><span class="font-medium text-slate-900 text-right"
+                <li class="flex justify-between items-start gap-2">
+                  <span class="text-[#494d7e]">Profesi / Jabatan</span
+                  ><span class="font-medium text-[#272744] text-right"
                     >Guru</span
                   >
                 </li>
-                <li class="flex justify-between items-start">
-                  <span class="text-slate-500">Status Kepegawaian</span
-                  ><span class="font-medium text-slate-900 text-right"
+                <li class="flex justify-between items-start gap-2">
+                  <span class="text-[#494d7e]">Status Kepegawaian</span
+                  ><span class="font-medium text-[#272744] text-right"
                     >PPPK</span
                   >
                 </li>
-                <li class="flex justify-between items-start">
-                  <span class="text-slate-500">Instansi / Lembaga</span
-                  ><span class="font-medium text-slate-900 text-right"
+                <li class="flex justify-between items-start gap-2">
+                  <span class="text-[#494d7e]">Instansi / Lembaga</span
+                  ><span class="font-medium text-[#272744] text-right"
                     >SMKN 1 Air Naningan</span
                   >
                 </li>
-                <li class="flex justify-between items-start">
-                  <span class="text-slate-500">Waktu Bekerja</span
-                  ><span class="font-medium text-slate-900 text-right"
+                <li class="flex justify-between items-start gap-2">
+                  <span class="text-[#494d7e]">Waktu Bekerja</span
+                  ><span class="font-medium text-[#272744] text-right"
                     >Senin s.d. Jumat</span
                   >
                 </li>
                 <li class="flex flex-col">
-                  <span class="text-slate-500 text-xs">Alamat Lembaga</span
-                  ><span class="text-xs text-slate-800 mt-0.5"
+                  <span class="text-[#494d7e] text-xs">Alamat Lembaga</span
+                  ><span class="text-xs text-[#272744] mt-0.5 leading-relaxed"
                     >Jln. Makam Baturuguk, Kel. Karang Sari, Kec. Air Naningan,
                     Kab. Tanggamus, Prov. Lampung.</span
                   >
                 </li>
-                <li class="space-y-1 border-t border-slate-200 pt-2">
-                  <span class="text-xs text-slate-500 block font-medium"
+                <li class="space-y-1 border-t border-[#c69fa5]/40 pt-2">
+                  <span class="text-xs text-[#494d7e] block font-medium"
                     >Riwayat Kerja:</span
                   >
-                  <span class="text-xs block text-slate-800"
+                  <span class="text-xs block text-[#272744]"
                     >• Guru di SMKN 1 Kotaagung Barat (2021 - 2024)</span
                   >
-                  <span class="text-xs block text-slate-800"
+                  <span class="text-xs block text-[#272744]"
                     >• Guru di SMKN 1 Air Naningan (2024 - Sekarang)</span
                   >
                 </li>
@@ -307,45 +368,52 @@
             <!-- Pendidikan Formal -->
             <div class="glass-card p-6 rounded-2xl space-y-4">
               <h3
-                class="heading-font font-semibold text-emerald-800 border-b border-slate-200 pb-1.5 text-sm uppercase tracking-wider"
+                class="heading-font font-semibold text-[#494d7e] border-b border-[#c69fa5]/50 pb-1.5 text-sm uppercase tracking-wider"
               >
                 Riwayat Pendidikan Formal
               </h3>
               <ul class="space-y-3 text-sm">
-                <li class="relative pl-4 border-l-2 border-amber-500 bg-amber-50/40 p-1.5 rounded-r-lg">
-  <span class="text-xs font-bold text-amber-800">2027 (Rencana)</span>
-  <p class="font-medium text-slate-900 text-xs">
-    S2 (Magister): Rencana Melanjutkan Studi
-  </p>
-  <span class="text-[11px] text-slate-600 block mt-0.5 leading-tight">
-    *Pelaksanaan dan alokasi waktu akan didiskusikan serta disesuaikan bersama suami setelah menikah.
-  </span>
-</li>
-                <li class="relative pl-4 border-l-2 border-emerald-600">
-                  <span class="text-xs font-medium text-slate-500"
+                <li
+                  class="relative pl-4 border-l-2 border-[#494d7e] bg-[#f2d3ab]/45 p-2 rounded-r-lg"
+                >
+                  <span class="text-xs font-bold text-[#494d7e]"
+                    >2027 (Rencana)</span
+                  >
+                  <p class="font-medium text-[#272744] text-xs">
+                    S2 (Magister): Rencana Melanjutkan Studi
+                  </p>
+                  <span
+                    class="text-[11px] text-[#272744] block mt-0.5 leading-tight"
+                  >
+                    *Pelaksanaan dan alokasi waktu akan didiskusikan serta
+                    disesuaikan bersama suami setelah menikah.
+                  </span>
+                </li>
+                <li class="relative pl-4 border-l-2 border-[#8b6d9c]">
+                  <span class="text-xs font-medium text-[#494d7e]"
                     >2016 - 2021</span
                   >
-                  <p class="font-medium text-slate-900 text-xs">
+                  <p class="font-medium text-[#272744] text-xs">
                     S1 (Sarjana): Ilmu Komputer – Universitas Lampung
                   </p>
                 </li>
-                <li class="relative pl-4 border-l-2 border-slate-300">
-                  <span class="text-xs font-medium text-slate-500"
+                <li class="relative pl-4 border-l-2 border-[#c69fa5]">
+                  <span class="text-xs font-medium text-[#494d7e]"
                     >2013 - 2016</span
                   >
-                  <p class="text-slate-800 text-xs">SMA: SMAN 1 Kotaagung</p>
+                  <p class="text-[#272744] text-xs">SMA: SMAN 1 Kotaagung</p>
                 </li>
-                <li class="relative pl-4 border-l-2 border-slate-300">
-                  <span class="text-xs font-medium text-slate-500"
+                <li class="relative pl-4 border-l-2 border-[#c69fa5]">
+                  <span class="text-xs font-medium text-[#494d7e]"
                     >2010 - 2013</span
                   >
-                  <p class="text-slate-800 text-xs">SMP: SMPN 1 Wonosobo</p>
+                  <p class="text-[#272744] text-xs">SMP: SMPN 1 Wonosobo</p>
                 </li>
-                <li class="relative pl-4 border-l-2 border-slate-300">
-                  <span class="text-xs font-medium text-slate-500"
+                <li class="relative pl-4 border-l-2 border-[#c69fa5]">
+                  <span class="text-xs font-medium text-[#494d7e]"
                     >2004 - 2010</span
                   >
-                  <p class="text-slate-800 text-xs">SD: SDN 1 Padangmanis</p>
+                  <p class="text-[#272744] text-xs">SD: SDN 1 Padangmanis</p>
                 </li>
               </ul>
             </div>
@@ -353,74 +421,81 @@
             <!-- Fisik & Kesehatan -->
             <div class="glass-card p-6 rounded-2xl space-y-4 md:col-span-2">
               <h3
-                class="heading-font font-semibold text-emerald-800 border-b border-slate-200 pb-1.5 text-sm uppercase tracking-wider"
+                class="heading-font font-semibold text-[#494d7e] border-b border-[#c69fa5]/50 pb-1.5 text-sm uppercase tracking-wider"
               >
-                Gambaran Fisik & Kondisi Kesehatan
+                Gambaran Fisik &amp; Kondisi Kesehatan
               </h3>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
-                <div class="p-3 bg-slate-50/50 rounded-xl">
-                  <span class="text-xs text-slate-400 block"
-                    >Tinggi & Berat</span
-                  ><span class="font-medium text-slate-900"
-                    >159 cm | 64 kg</span
+                <div
+                  class="p-3 bg-[#f2d3ab]/30 border border-[#c69fa5]/35 rounded-xl"
+                >
+                  <span class="text-xs text-[#494d7e] font-medium block"
+                    >Tinggi &amp; Berat</span
+                  ><span class="font-medium text-[#272744]"
+                    >159 cm | 65 kg</span
                   >
                 </div>
-                <div class="p-3 bg-slate-50/50 rounded-xl">
-                  <span class="text-xs text-slate-400 block"
+                <div
+                  class="p-3 bg-[#f2d3ab]/30 border border-[#c69fa5]/35 rounded-xl"
+                >
+                  <span class="text-xs text-[#494d7e] font-medium block"
                     >Golongan Darah</span
-                  ><span class="font-medium text-slate-900">O</span>
+                  ><span class="font-medium text-[#272744]">O</span>
                 </div>
-                <div class="p-3 bg-slate-50/50 rounded-xl">
-                  <span class="text-xs text-slate-400 block">Bentuk Tubuh</span
-                  ><span class="font-medium text-slate-900"
+                <div
+                  class="p-3 bg-[#f2d3ab]/30 border border-[#c69fa5]/35 rounded-xl"
+                >
+                  <span class="text-xs text-[#494d7e] font-medium block"
+                    >Bentuk Tubuh</span
+                  ><span class="font-medium text-[#272744]"
                     >Endomorf (Endomorph)</span
                   >
                 </div>
-                <div class="p-3 bg-slate-50/50 rounded-xl">
-                  <span class="text-xs text-slate-400 block"
+                <div
+                  class="p-3 bg-[#f2d3ab]/30 border border-[#c69fa5]/35 rounded-xl"
+                >
+                  <span class="text-xs text-[#494d7e] font-medium block"
                     >Warna Kulit, Rambut, Mata</span
-                  ><span class="font-medium text-slate-900 text-xs"
+                  ><span class="font-medium text-[#272744] text-xs"
                     >Sawo Matang | Hitam Lurus | Cokelat</span
                   >
                 </div>
               </div>
-              <div class="space-y-2 pt-2 text-xs border-t border-slate-100">
+              <div class="space-y-2 pt-2 text-xs border-t border-[#c69fa5]/40">
                 <p>
-                  <strong class="text-slate-900">Ciri Khas Fisik:</strong>
+                  <strong class="text-[#272744]">Ciri Khas Fisik:</strong>
                   Memiliki gigi gingsul dan tanda lahir di betis bagian belakang
                   kaki kanan.
                 </p>
                 <p>
-                  <strong class="text-slate-900">Kondisi Kulit Tubuh:</strong>
+                  <strong class="text-[#272744]">Kondisi Kulit Tubuh:</strong>
                   Keratosis Pilaris (kulit ayam) di sebagian besar area lengan.
                 </p>
                 <p>
-                  <strong class="text-slate-900">Riwayat Kesehatan:</strong>
+                  <strong class="text-[#272744]">Riwayat Kesehatan:</strong>
                   Memiliki riwayat penyakit maag saat masa SD.
                 </p>
               </div>
             </div>
 
             <!-- Latar Belakang Keluarga -->
-            <div
-              class="glass-card p-6 rounded-2xl space-y-4 md:col-span-2 bg-slate-50/40"
-            >
+            <div class="glass-card p-6 rounded-2xl space-y-4 md:col-span-2">
               <h3
-                class="heading-font font-semibold text-emerald-800 border-b border-slate-200 pb-1.5 text-sm uppercase tracking-wider"
+                class="heading-font font-semibold text-[#494d7e] border-b border-[#c69fa5]/50 pb-1.5 text-sm uppercase tracking-wider"
               >
-                DATA & LATAR BELAKANG KELUARGA
+                DATA &amp; LATAR BELAKANG KELUARGA
               </h3>
               <div class="text-sm space-y-3">
                 <p>
-                  <strong class="text-slate-900"
+                  <strong class="text-[#272744]"
                     >Kondisi Rumah Saat Ini:</strong
                   >
                   Tinggal bersama Bapak.
                 </p>
                 <p
-                  class="text-xs text-slate-700 bg-white/60 p-3 rounded-xl border border-slate-100 leading-relaxed"
+                  class="text-xs text-[#272744] bg-[#f2d3ab]/30 p-3 rounded-xl border border-[#c69fa5]/35 leading-relaxed"
                 >
-                  <strong class="text-slate-900"
+                  <strong class="text-[#272744]"
                     >Profil Singkat Keluarga:</strong
                   >
                   Berasal dari latar belakang keluarga Nahdliyin yang terbiasa
@@ -434,23 +509,23 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <!-- Orang Tua -->
                 <div
-                  class="p-4 bg-white/50 rounded-xl border border-slate-200/60 space-y-3"
+                  class="p-4 bg-[#fbf5ef]/90 rounded-xl border border-[#8b6d9c]/30 space-y-3"
                 >
                   <h4
-                    class="text-xs font-bold text-emerald-900 tracking-wide uppercase"
+                    class="text-xs font-bold text-[#494d7e] tracking-wide uppercase"
                   >
                     Data Orang Tua
                   </h4>
                   <div class="text-xs space-y-2">
                     <p>
                       <strong>Bapak:</strong> Carsan (73 tahun)<br /><span
-                        class="text-slate-500"
+                        class="text-[#494d7e]"
                         >Petani | Islam | SD | Status: Hidup</span
                       >
                     </p>
-                    <p class="border-t border-slate-200/60 pt-2">
+                    <p class="border-t border-[#c69fa5]/40 pt-2">
                       <strong>Ibu:</strong> Sukariah (Almarhumah)<br /><span
-                        class="text-slate-500"
+                        class="text-[#494d7e]"
                         >Islam | SD | Status: Meninggal dunia pada 25 November
                         2022</span
                       >
@@ -459,30 +534,30 @@
                 </div>
                 <!-- Saudara -->
                 <div
-                  class="p-4 bg-white/50 rounded-xl border border-slate-200/60 space-y-2"
+                  class="p-4 bg-[#fbf5ef]/90 rounded-xl border border-[#8b6d9c]/30 space-y-2"
                 >
                   <h4
-                    class="text-xs font-bold text-emerald-900 tracking-wide uppercase"
+                    class="text-xs font-bold text-[#494d7e] tracking-wide uppercase"
                   >
                     Data Saudara Kandung
                   </h4>
-                  <div class="text-xs space-y-2 max-h-36 overflow-y-auto pr-1">
+                  <div class="text-xs space-y-2">
                     <p>
                       <strong>Kakak Pertama:</strong> Sri Lestari (47 tahun)<br /><span
-                        class="text-slate-500"
+                        class="text-[#494d7e]"
                         >Guru | Islam | S1 | Status: Hidup</span
                       >
                     </p>
-                    <p class="border-t border-slate-100 pt-1">
+                    <p class="border-t border-[#c69fa5]/40 pt-1.5">
                       <strong>Kakak Kedua:</strong> Duwi Ihtiardi (43 tahun)<br /><span
-                        class="text-slate-500"
+                        class="text-[#494d7e]"
                         >Petani | Islam | SMK | Status: Hidup</span
                       >
                     </p>
-                    <p class="border-t border-slate-100 pt-1">
+                    <p class="border-t border-[#c69fa5]/40 pt-1.5">
                       <strong>Kakak Ketiga:</strong> Koko Pramono (36 tahun)<br /><span
-                        class="text-slate-500"
-                        >Anggota Satpol PP & Petani | Islam | SMK | Status:
+                        class="text-[#494d7e]"
+                        >Anggota Satpol PP &amp; Petani | Islam | SMK | Status:
                         Hidup</span
                       >
                     </p>
@@ -494,93 +569,158 @@
         </section>
 
         <!-- SECTION II & III: GAMBARAN KARAKTER & KEBIASAAN AGAMA -->
-<section id="sec-karakter" class="section-block space-y-6">
-  <div class="flex items-center gap-3 border-b border-slate-300 pb-2">
-    <span class="text-xs font-bold px-2.5 py-1 bg-emerald-800 text-emerald-50 rounded-md tracking-wider">II & III</span>
-    <h2 class="heading-font text-xl font-bold tracking-tight text-slate-900">GAMBARAN KARAKTER & KEBIASAAN AGAMA</h2>
-  </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <!-- Sifat Positif -->
-    <div class="glass-card p-6 rounded-2xl space-y-3 bg-emerald-50/20">
-      <h3 class="heading-font font-semibold text-emerald-800 border-b border-emerald-100 pb-1.5 text-sm uppercase tracking-wider">
-        Sifat Positif
-      </h3>
-      <ul class="space-y-3 text-xs leading-relaxed">
-        <li>
-          Menikmati proses mengurus rumah tangga, senang melihat lingkungan tempat tinggal rapi dan bersih, serta terbiasa merencanakan sesuatu dengan matang.
-        </li>
-        <li>
-          Suka membahagiakan dan menunjukkan perhatian kepada orang-orang terdekat lewat tindakan nyata, masakan, atau menyiapkan keperluan rumah tangga.
-        </li>
-        <li>
-          Sadar akan kekurangan diri dan selalu memiliki ikhtiar kuat untuk terus belajar—baik dalam hal ilmu agama, pengasuhan anak (parenting), maupun keterampilan hidup.
-        </li>
-        <li>
-          Terbiasa mengurus kebutuhan diri sendiri secara mandiri, namun tetap memahami dan menghargai pentingnya peran serta kepemimpinan suami kelak.
-        </li>
-      </ul>
-    </div>
-
-    <!-- Kekurangan -->
-    <div class="glass-card p-6 rounded-2xl space-y-3 bg-rose-50/10">
-      <h3 class="heading-font font-semibold text-rose-800 border-b border-rose-100 pb-1.5 text-sm uppercase tracking-wider">
-        Kekurangan & Mekanisme Emosi
-      </h3>
-      <ul class="space-y-3 text-xs leading-relaxed">
-        <li>
-          Kurang nyaman dengan perdebatan memanas. Jika terjadi perbedaan pendapat tajam, lebih memilih diam dan menarik diri ketimbang berdebat.
-        </li>
-        <li>
-          Cenderung tertutup mengenai keresahan pribadi dan hanya nyaman berbagi dengan orang yang benar-benar sefrekuensi atau mengalami hal serupa.
-        </li>
-        <li>
-          Kurang pandai merangkai kata-kata empati. Saat lelah atau emosi tidak stabil, ekspresi wajah mudah terbaca, rentan refleks, dan merespons kurang tenang.
-        </li>
-        <li>
-          Saat merasa kecewa atau marah, membutuhkan waktu dan ruang sendiri beberapa saat hingga emosi mereda.
-        </li>
-      </ul>
-    </div>
-
-    <!-- Spiritual -->
-    <div class="glass-card p-6 rounded-2xl space-y-4 md:col-span-2 bg-white/80">
-      <h3 class="heading-font font-semibold text-emerald-800 border-b border-slate-200 pb-1.5 text-sm uppercase tracking-wider">
-        III. KEBIASAAN AGAMA (SPIRITUAL)
-      </h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs leading-relaxed">
-        <div class="space-y-1 bg-slate-50 p-3 rounded-xl">
-          <span class="font-bold text-slate-900 block text-sm">Ibadah Wajib</span>
-          Sedang berikhtiar kuat untuk salat lima waktu tepat waktu.
-        </div>
-        <div class="space-y-1 bg-slate-50 p-3 rounded-xl">
-          <span class="font-bold text-slate-900 block text-sm">Ibadah Sunnah</span>
-          Membiasakan diri salat sunnah rawatib. Berusaha istikamah tahajud (minimal 2 rakaat).
-        </div>
-        <div class="space-y-1 bg-slate-50 p-3 rounded-xl">
-          <span class="font-bold text-slate-900 block text-sm">Membaca Al-Qur'an</span>
-          Membiasakan diri membaca Al-Qur'an setiap hari.
-        </div>
-        <div class="space-y-1 bg-slate-50 p-3 rounded-xl">
-          <span class="font-bold text-slate-900 block text-sm">Cara Belajar Agama</span>
-          Belajar mandiri (otodidak) lewat media sosial/internet karena belum memiliki guru spiritual langsung. Selain itu, selalu mengupayakan diri untuk ikut hadir dalam kegiatan kajian muslimah jika sedang diadakan oleh mba-mba kenalan antar-kecamatan.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-        
-        <!-- SECTION IV & V: VISI PERNIKAHAN & KRITERIA PASANGAN -->
-        <section id="sec-visi" class="section-block space-y-6">
-          <div class="flex items-center gap-3 border-b border-slate-300 pb-2">
+        <section
+          id="sec-karakter"
+          aria-labelledby="heading-karakter"
+          class="section-block space-y-6"
+        >
+          <div class="flex items-center gap-3 border-b border-[#8b6d9c]/40 pb-2">
             <span
-              class="text-xs font-bold px-2.5 py-1 bg-emerald-800 text-emerald-50 rounded-md tracking-wider"
-              >IV & V</span
+              class="text-xs font-bold px-2.5 py-1 bg-[#494d7e] text-[#fbf5ef] rounded-md tracking-wider"
+              aria-hidden="true"
+              >II &amp; III</span
             >
             <h2
-              class="heading-font text-xl font-bold tracking-tight text-slate-900"
+              id="heading-karakter"
+              class="heading-font text-xl font-bold tracking-tight text-[#272744]"
             >
-              VISI PERNIKAHAN & KRITERIA PASANGAN
+              GAMBARAN KARAKTER &amp; KEBIASAAN AGAMA
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Sifat Positif -->
+            <div class="glass-card p-6 rounded-2xl space-y-3">
+              <h3
+                class="heading-font font-semibold text-[#494d7e] border-b border-[#c69fa5]/50 pb-1.5 text-sm uppercase tracking-wider"
+              >
+                Sifat Positif
+              </h3>
+              <ul class="space-y-3 text-xs leading-relaxed text-[#272744]">
+                <li>
+                  Menikmati proses mengurus rumah tangga, senang melihat
+                  lingkungan tempat tinggal rapi dan bersih, serta terbiasa
+                  merencanakan sesuatu dengan matang.
+                </li>
+                <li>
+                  Suka membahagiakan dan menunjukkan perhatian kepada orang-orang
+                  terdekat lewat tindakan nyata, masakan, atau menyiapkan
+                  keperluan rumah tangga.
+                </li>
+                <li>
+                  Sadar akan kekurangan diri dan selalu memiliki ikhtiar kuat
+                  untuk terus belajar—baik dalam hal ilmu agama, pengasuhan anak
+                  (parenting), maupun keterampilan hidup.
+                </li>
+                <li>
+                  Terbiasa mengurus kebutuhan diri sendiri secara mandiri, namun
+                  tetap memahami dan menghargai pentingnya peran serta
+                  kepemimpinan suami kelak.
+                </li>
+              </ul>
+            </div>
+
+            <!-- Kekurangan -->
+            <div
+              class="glass-card p-6 rounded-2xl space-y-3 bg-[#c69fa5]/18"
+            >
+              <h3
+                class="heading-font font-semibold text-[#494d7e] border-b border-[#c69fa5]/60 pb-1.5 text-sm uppercase tracking-wider"
+              >
+                Kekurangan &amp; Mekanisme Emosi
+              </h3>
+              <ul class="space-y-3 text-xs leading-relaxed text-[#272744]">
+                <li>
+                  Kurang nyaman dengan perdebatan memanas. Jika terjadi
+                  perbedaan pendapat tajam, lebih memilih diam dan menarik diri
+                  ketimbang berdebat.
+                </li>
+                <li>
+                  Cenderung tertutup mengenai keresahan pribadi dan hanya nyaman
+                  berbagi dengan orang yang benar-benar sefrekuensi atau
+                  mengalami hal serupa.
+                </li>
+                <li>
+                  Kurang pandai merangkai kata-kata empati. Saat lelah atau emosi
+                  tidak stabil, ekspresi wajah mudah terbaca, rentan refleks,
+                  dan merespons kurang tenang.
+                </li>
+                <li>
+                  Saat merasa kecewa atau marah, membutuhkan waktu dan ruang
+                  sendiri beberapa saat hingga emosi mereda.
+                </li>
+              </ul>
+            </div>
+
+            <!-- Spiritual -->
+            <div class="glass-card p-6 rounded-2xl space-y-4 md:col-span-2">
+              <h3
+                class="heading-font font-semibold text-[#494d7e] border-b border-[#c69fa5]/50 pb-1.5 text-sm uppercase tracking-wider"
+              >
+                III. KEBIASAAN AGAMA (SPIRITUAL)
+              </h3>
+              <div
+                class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs leading-relaxed"
+              >
+                <div
+                  class="space-y-1 bg-[#f2d3ab]/30 border border-[#c69fa5]/35 p-3 rounded-xl"
+                >
+                  <span class="font-bold text-[#272744] block text-sm"
+                    >Ibadah Wajib</span
+                  >
+                  Sedang berikhtiar kuat untuk salat lima waktu tepat waktu.
+                </div>
+                <div
+                  class="space-y-1 bg-[#f2d3ab]/30 border border-[#c69fa5]/35 p-3 rounded-xl"
+                >
+                  <span class="font-bold text-[#272744] block text-sm"
+                    >Ibadah Sunnah</span
+                  >
+                  Membiasakan diri salat sunnah rawatib. Berusaha istikamah
+                  tahajud (minimal 2 rakaat).
+                </div>
+                <div
+                  class="space-y-1 bg-[#f2d3ab]/30 border border-[#c69fa5]/35 p-3 rounded-xl"
+                >
+                  <span class="font-bold text-[#272744] block text-sm"
+                    >Membaca Al-Qur'an</span
+                  >
+                  Membiasakan diri membaca Al-Qur'an setiap hari.
+                </div>
+                <div
+                  class="space-y-1 bg-[#f2d3ab]/30 border border-[#c69fa5]/35 p-3 rounded-xl"
+                >
+                  <span class="font-bold text-[#272744] block text-sm"
+                    >Cara Belajar Agama</span
+                  >
+                  Belajar mandiri (otodidak) lewat media sosial/internet karena
+                  belum memiliki guru spiritual langsung. Selain itu, selalu
+                  mengupayakan diri untuk ikut hadir dalam kegiatan kajian
+                  muslimah jika sedang diadakan oleh mba-mba kenalan
+                  antar-kecamatan.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION IV & V: VISI PERNIKAHAN & KRITERIA PASANGAN -->
+        <section
+          id="sec-visi"
+          aria-labelledby="heading-visi"
+          class="section-block space-y-6"
+        >
+          <div class="flex items-center gap-3 border-b border-[#8b6d9c]/40 pb-2">
+            <span
+              class="text-xs font-bold px-2.5 py-1 bg-[#494d7e] text-[#fbf5ef] rounded-md tracking-wider"
+              aria-hidden="true"
+              >IV &amp; V</span
+            >
+            <h2
+              id="heading-visi"
+              class="heading-font text-xl font-bold tracking-tight text-[#272744]"
+            >
+              VISI PERNIKAHAN &amp; KRITERIA PASANGAN
             </h2>
           </div>
 
@@ -588,20 +728,20 @@
             <!-- KOLOM KIRI: IV. VISI & MISI PERNIKAHAN -->
             <div class="glass-card p-6 rounded-2xl space-y-4">
               <h3
-                class="heading-font font-semibold text-emerald-800 border-b border-slate-200 pb-1.5 text-sm uppercase tracking-wider"
+                class="heading-font font-semibold text-[#494d7e] border-b border-[#c69fa5]/50 pb-1.5 text-sm uppercase tracking-wider"
               >
-                IV. VISI & MISI PERNIKAHAN
+                IV. VISI &amp; MISI PERNIKAHAN
               </h3>
 
               <!-- Visi -->
               <div
-                class="p-4 bg-emerald-50/40 rounded-xl border border-emerald-100 text-xs leading-relaxed"
+                class="p-4 bg-[#f2d3ab]/35 rounded-xl border border-[#8b6d9c]/25 text-xs leading-relaxed"
               >
                 <strong
-                  class="text-emerald-950 block mb-1 text-xs uppercase tracking-wide font-bold"
+                  class="text-[#494d7e] block mb-1 text-xs uppercase tracking-wide font-bold"
                   >Visi Pernikahan:</strong
                 >
-                <p class="text-slate-800">
+                <p class="text-[#272744]">
                   Membangun rumah tangga sebagai ibadah terpanjang untuk meraih
                   pahala dan rida Allah, serta memandang pernikahan sebagai fase
                   perjuangan bersama untuk menghadapi tantangan hidup di atas
@@ -611,39 +751,45 @@
 
               <!-- Misi -->
               <div
-                class="p-4 bg-emerald-50/40 rounded-xl border border-emerald-100 text-xs leading-relaxed"
+                class="p-4 bg-[#f2d3ab]/35 rounded-xl border border-[#8b6d9c]/25 text-xs leading-relaxed"
               >
                 <strong
-                  class="text-emerald-950 block mb-1 text-xs uppercase tracking-wide font-bold"
+                  class="text-[#494d7e] block mb-1 text-xs uppercase tracking-wide font-bold"
                   >Misi Pernikahan:</strong
                 >
-                <ul class="text-slate-800 list-disc list-inside space-y-1">
+                <ul class="text-[#272744] list-disc list-inside space-y-1">
                   <li>
                     Menjadikan pernikahan sebagai sarana perlindungan diri dari
                     fitnah duniawi.
                   </li>
                   <li>
-                    Membangun komunikasi rumah tangga yang terbuka dan dewasa, di mana setiap keluh kesah dijawab dengan nasihat yang bijak, teguran yang menenangkan, serta solusi yang membangun.
+                    Membangun komunikasi rumah tangga yang terbuka dan dewasa, di
+                    mana setiap keluh kesah dijawab dengan nasihat yang bijak,
+                    teguran yang menenangkan, serta solusi yang membangun.
                   </li>
                   <li>
-                    Menggunakan pernikahan sebagai wadah untuk saling memotivasi dalam peningkatan kapasitas keilmuan, baik ilmu agama (akhirat) sebagai bekal membimbing keluarga maupun ilmu duniawi, termasuk mendukung rencana melanjutkan studi akademik.
+                    Menggunakan pernikahan sebagai wadah untuk saling memotivasi
+                    dalam peningkatan kapasitas keilmuan, baik ilmu agama
+                    (akhirat) sebagai bekal membimbing keluarga maupun ilmu
+                    duniawi, termasuk mendukung rencana melanjutkan studi
+                    akademik.
                   </li>
                 </ul>
               </div>
 
               <!-- Pembagian Peran -->
               <div
-                class="space-y-3 text-xs bg-slate-50/60 p-4 rounded-xl border border-slate-200/50"
+                class="space-y-3 text-xs bg-[#fbf5ef]/90 p-4 rounded-xl border border-[#8b6d9c]/25"
               >
                 <h4
-                  class="font-bold text-emerald-900 uppercase tracking-wide text-xs border-b border-slate-200/50 pb-1"
+                  class="font-bold text-[#494d7e] uppercase tracking-wide text-xs border-b border-[#c69fa5]/40 pb-1"
                 >
-                  Pembagian Peran & Komitmen:
+                  Pembagian Peran &amp; Komitmen:
                 </h4>
                 <ul class="space-y-2.5 leading-relaxed">
                   <li>
-                    <strong class="text-slate-900 block mb-0.5"
-                      >Komitmen Sebagai Istri & Partner Hidup:</strong
+                    <strong class="text-[#272744] block mb-0.5"
+                      >Komitmen Sebagai Istri &amp; Partner Hidup:</strong
                     >
                     Bertekad penuh untuk menjadi seorang istri yang taat dan
                     bertakwa sesuai petunjuk Al-Qur'an dan Sunnah, serta
@@ -656,16 +802,16 @@
                     tanpa menghakimi.
                   </li>
                   <li>
-                    <strong class="text-slate-900 block mb-0.5"
-                      >Nafkah & Finansial:</strong
+                    <strong class="text-[#272744] block mb-0.5"
+                      >Nafkah &amp; Finansial:</strong
                     >
                     Nafkah adalah tanggung jawab mutlak suami. Keputusan saya
                     untuk tetap bekerja sebagai guru diniatkan sebagai ikhtiar
-                    untuk mewujudkan impian ibadah (menabung Umrah & Haji) tanpa
-                    membebani kewajiban utama suami.
+                    untuk mewujudkan impian ibadah (menabung Umrah &amp; Haji)
+                    tanpa membebani kewajiban utama suami.
                   </li>
                   <li>
-                    <strong class="text-slate-900 block mb-0.5"
+                    <strong class="text-[#272744] block mb-0.5"
                       >Urusan Domestik:</strong
                     >
                     Mengharapkan kerja sama tim yang adil dan jauh dari budaya
@@ -677,26 +823,22 @@
 
               <!-- Rencana Domestik & Pengasuhan -->
               <div
-                class="space-y-3 text-xs bg-slate-50/60 p-4 rounded-xl border border-slate-200/50"
+                class="space-y-3 text-xs bg-[#fbf5ef]/90 p-4 rounded-xl border border-[#8b6d9c]/25"
               >
                 <h4
-                  class="font-bold text-emerald-900 uppercase tracking-wide text-xs border-b border-slate-200/50 pb-1"
+                  class="font-bold text-[#494d7e] uppercase tracking-wide text-xs border-b border-[#c69fa5]/40 pb-1"
                 >
-                  Rencana Domestik & Pengasuhan:
+                  Rencana Domestik &amp; Pengasuhan:
                 </h4>
                 <ul class="space-y-2.5 leading-relaxed">
                   <li>
-                    <strong class="text-slate-900 block mb-0.5"
+                    <strong class="text-[#272744] block mb-0.5"
                       >Target Waktu Menikah:</strong
                     >
-                    Insyaallah menargetkan di akhir tahun 2026. Waktu ini
-                    direncanakan agar bisa menyelesaikan tanggung jawab
-                    finansial pribadi terlebih dahulu, sehingga saat menikah
-                    nanti kondisi mental dan keuangan sudah lebih siap serta
-                    tenang.
+                    Insyaallah menargetkan segera jika sudah cocok.
                   </li>
                   <li>
-                    <strong class="text-slate-900 block mb-0.5"
+                    <strong class="text-[#272744] block mb-0.5"
                       >Konsep Walimah:</strong
                     >
                     Di pihak perempuan, menginginkan acara sederhana (ijab kabul
@@ -706,13 +848,16 @@
                     hiburan biduan.
                   </li>
                   <li>
-                    <strong class="text-slate-900 block mb-0.5"
+                    <strong class="text-[#272744] block mb-0.5"
                       >Rencana Tempat Tinggal:</strong
                     >
-                    Berkomitmen penuh mendampingi dan ikut ke mana pun suami tinggal/bertugas (tidak bersedia LDM), dengan kesiapan mengurus penyesuaian/kepindahan tempat bertugas sebagai guru.
+                    Berkomitmen penuh mendampingi dan ikut ke mana pun suami
+                    tinggal/bertugas (tidak bersedia LDM), dengan kesiapan
+                    mengurus penyesuaian/kepindahan tempat bertugas sebagai
+                    guru.
                   </li>
                   <li>
-                    <strong class="text-slate-900 block mb-0.5"
+                    <strong class="text-[#272744] block mb-0.5"
                       >Komitmen Finansial Mandiri:</strong
                     >
                     Menggunakan penghasilan mandiri sebagai guru untuk tetap
@@ -720,7 +865,7 @@
                     tabungan Haji untuk Bapak.
                   </li>
                   <li>
-                    <strong class="text-slate-900 block mb-0.5"
+                    <strong class="text-[#272744] block mb-0.5"
                       >Visi Pengasuhan Anak (Parenting):</strong
                     >
                     Berharap segera diberikan amanah momongan. Target pengasuhan
@@ -737,110 +882,148 @@
             <!-- KOLOM KANAN: V. KRITERIA PASANGAN & RED FLAG -->
             <div class="space-y-4">
               <!-- Kriteria Pasangan -->
-              <div
-                class="glass-card p-6 rounded-2xl space-y-4 bg-emerald-50/15 border-emerald-600/10"
-              >
+              <div class="glass-card p-6 rounded-2xl space-y-4">
                 <h3
-                  class="heading-font font-semibold text-emerald-800 border-b border-emerald-100 pb-1.5 text-sm uppercase tracking-wider"
+                  class="heading-font font-semibold text-[#494d7e] border-b border-[#c69fa5]/50 pb-1.5 text-sm uppercase tracking-wider"
                 >
                   V. KRITERIA PASANGAN YANG DICARI
                 </h3>
-                <ul class="space-y-3 text-xs leading-relaxed text-slate-700">
+                <ul class="space-y-3 text-xs leading-relaxed text-[#272744]">
                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 mt-0.5">•</span>
+                    <span class="text-[#8b6d9c] mt-0.5" aria-hidden="true"
+                      >•</span
+                    >
                     <span
-                      ><strong class="text-slate-900"
-                        >Ketaatan & Tanggung Jawab:</strong
+                      ><strong class="text-[#272744]"
+                        >Ketaatan &amp; Tanggung Jawab:</strong
                       >
                       Muslim yang memahami hak, kewajiban, serta tanggung jawab
                       suami menurut syariat Islam (bukan tipe patriarki).</span
                     >
                   </li>
                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 mt-0.5">•</span>
+                    <span class="text-[#8b6d9c] mt-0.5" aria-hidden="true"
+                      >•</span
+                    >
                     <span
-                      ><strong class="text-slate-900"
+                      ><strong class="text-[#272744]"
                         >Pendidikan Formal:</strong
                       >
-                      Minimal lulusan Strata 1 (S1) untuk menjaga kesepadanan pemikiran, pola komunikasi, dan latar belakang akademis.</span
+                      Minimal lulusan Strata 1 (S1) untuk menjaga kesepadanan
+                      pemikiran, pola komunikasi, dan latar belakang
+                      akademis.</span
                     >
                   </li>
                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 mt-0.5">•</span>
+                    <span class="text-[#8b6d9c] mt-0.5" aria-hidden="true"
+                      >•</span
+                    >
                     <span
-                      ><strong class="text-slate-900"
-                        >Profesi:</strong
-                      >
-                      Berprofesi di bidang yang sejalan, yaitu sesama Guru (tenaga pendidik) atau bergerak/paham di bidang IT, serta memiliki pemahaman dan toleransi yang baik terhadap profesi istri sebagai Guru PPPK.</span
+                      ><strong class="text-[#272744]">Profesi:</strong>
+                      Berprofesi di bidang yang sejalan, yaitu sesama Guru
+                      (tenaga pendidik) atau bergerak/paham di bidang IT, serta
+                      memiliki pemahaman dan toleransi yang baik terhadap
+                      profesi istri sebagai Guru PPPK.</span
                     >
                   </li>
                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 mt-0.5">•</span>
+                    <span class="text-[#8b6d9c] mt-0.5" aria-hidden="true"
+                      >•</span
+                    >
                     <span
-                      ><strong class="text-slate-900"
+                      ><strong class="text-[#272744]"
                         >Kestabilan Emosi:</strong
                       >
-                      Memiliki kedewasaan dan kestabilan emosi yang baik, mampu memimpin dialog dengan bijak dan tenang saat menghadapi dinamika/masalah.</span
+                      Memiliki kedewasaan dan kestabilan emosi yang baik, mampu
+                      memimpin dialog dengan bijak dan tenang saat menghadapi
+                      dinamika/masalah.</span
                     >
                   </li>
-                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 mt-0.5">•</span>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#8b6d9c] mt-0.5" aria-hidden="true"
+                      >•</span
+                    >
                     <span
-                      ><strong class="text-slate-900"
+                      ><strong class="text-[#272744]"
                         >Kemandirian Finansial:</strong
                       >
-                      Memiliki penghasilan yang halal dan kemandirian finansial (siap menjalankan kewajiban nafkah lahir).</span
+                      Memiliki penghasilan yang halal dan kemandirian finansial
+                      (siap menjalankan kewajiban nafkah lahir).</span
                     >
                   </li>
                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 mt-0.5">•</span>
+                    <span class="text-[#8b6d9c] mt-0.5" aria-hidden="true"
+                      >•</span
+                    >
                     <span
-                      ><strong class="text-slate-900"
+                      ><strong class="text-[#272744]"
                         >Fleksibilitas Finansial Pasangan:</strong
                       >
-                      Open-minded dan bersikap bijak terkait pengelolaan keuangan dalam rumah tangga di mana suami dan istri sama-sama bekerja.</span
-                    >
-                  </li>
-                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 mt-0.5">•</span>
-                    <span
-                      ><strong class="text-slate-900"
-                        >Visi Pengasuhan:</strong
-                      >
-                      Memiliki komitmen untuk bekerja sama dalam mendidik dan mengasuh anak (co-parenting) secara islami di masa depan.</span
-                    >
-                  </li>
-                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 mt-0.5">•</span>
-                    <span
-                      ><strong class="text-slate-900"
-                        >Penerimaan Keluarga:</strong
-                      >
-                      Bersikap santun, bijak, dan dewasa dalam membangun hubungan serta berinteraksi dengan orang tua/keluarga besar kedua belah pihak.</span
+                      Open-minded dan bersikap bijak terkait pengelolaan
+                      keuangan dalam rumah tangga di mana suami dan istri
+                      sama-sama bekerja.</span
                     >
                   </li>
                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 mt-0.5">•</span>
+                    <span class="text-[#8b6d9c] mt-0.5" aria-hidden="true"
+                      >•</span
+                    >
                     <span
-                      ><strong class="text-slate-900">Gaya Hidup Sehat:</strong>
+                      ><strong class="text-[#272744]"
+                        >Visi Pengasuhan:</strong
+                      >
+                      Memiliki komitmen untuk bekerja sama dalam mendidik dan
+                      mengasuh anak (co-parenting) secara islami di masa
+                      depan.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#8b6d9c] mt-0.5" aria-hidden="true"
+                      >•</span
+                    >
+                    <span
+                      ><strong class="text-[#272744]"
+                        >Penerimaan Keluarga:</strong
+                      >
+                      Bersikap santun, bijak, dan dewasa dalam membangun
+                      hubungan serta berinteraksi dengan orang tua/keluarga
+                      besar kedua belah pihak.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#8b6d9c] mt-0.5" aria-hidden="true"
+                      >•</span
+                    >
+                    <span
+                      ><strong class="text-[#272744]"
+                        >Gaya Hidup Sehat:</strong
+                      >
                       Bukan perokok (wajib), sadar akan kesehatan, dan bersedia
                       mengajak serta membersamai istri berolahraga.</span
                     >
+                  </li>
                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 mt-0.5">•</span>
+                    <span class="text-[#8b6d9c] mt-0.5" aria-hidden="true"
+                      >•</span
+                    >
                     <span
-                      ><strong class="text-slate-900">Karakter Fisik:</strong>
+                      ><strong class="text-[#272744]">Karakter Fisik:</strong>
                       Memiliki tinggi badan minimal 160 cm (setara atau lebih
                       tinggi dari istri).</span
                     >
                   </li>
                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 mt-0.5">•</span>
+                    <span class="text-[#8b6d9c] mt-0.5" aria-hidden="true"
+                      >•</span
+                    >
                     <span
-                      ><strong class="text-slate-900"
+                      ><strong class="text-[#272744]"
                         >Catatan Kenyamanan Fisik:</strong
                       >
-                      Bersedia memaklumi dan menyesuaikan bahwa istri adalah tipe pribadi yang mudah gerah, sehingga membutuhkan sirkulasi udara yang baik di rumah (termasuk penggunaan kipas angin secara intensif).</span
+                      Bersedia memaklumi dan menyesuaikan bahwa istri adalah
+                      tipe pribadi yang mudah gerah, sehingga membutuhkan
+                      sirkulasi udara yang baik di rumah (termasuk penggunaan
+                      kipas angin secara intensif).</span
                     >
                   </li>
                 </ul>
@@ -848,14 +1031,14 @@
 
               <!-- Hal yang Tidak Bisa Ditoleransi (Red Flag) -->
               <div
-                class="bg-rose-50/50 backdrop-blur-md border border-rose-200/60 p-6 rounded-2xl space-y-3 shadow-xs"
+                class="bg-[#c69fa5]/28 backdrop-blur-md border border-[#8b6d9c]/50 p-6 rounded-2xl space-y-3 shadow-xs"
               >
-                <h4
-                  class="heading-font font-bold text-rose-800 uppercase tracking-wider text-xs border-b border-rose-100 pb-1.5"
+                <h3
+                  class="heading-font font-bold text-[#272744] uppercase tracking-wider text-xs border-b border-[#8b6d9c]/35 pb-1.5"
                 >
                   Hal yang Tidak Bisa Ditoleransi (Red Flag)
-                </h4>
-                <p class="text-rose-950/90 text-xs leading-relaxed">
+                </h3>
+                <p class="text-[#272744] text-xs leading-relaxed">
                   Laki-laki yang memiliki tabiat buruk yang bertentangan dengan
                   norma agama dan akhlak karimah (seperti bersikap kasar, tidak
                   jujur, atau melalaikan kewajiban ibadah dasar).
