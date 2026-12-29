@@ -1,51 +1,134 @@
 :root {
-  --oil-cream: #fbf5ef;
-  --oil-sand: #f2d3ab;
-  --oil-rose: #c69fa5;
-  --oil-plum: #8b6d9c;
-  --oil-indigo: #494d7e;
-  --oil-navy: #272744;
+  --color-primary: #222222;
+  --color-secondary: #7b7b7b;
+  --color-tertiary: #f8f8f8;
+  --color-white: #ffffff;
+  --color-border: #e5e5e5;
+  --color-pill: #ededed;
+  --color-footer-pill: #333333;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: "Inter", sans-serif;
-  color: var(--oil-navy);
-  background: linear-gradient(135deg, #fbf5ef 0%, #f2d3ab 100%);
+  background-color: var(--color-tertiary);
+  color: var(--color-primary);
+  font-family: "Aeonik", "Plus Jakarta Sans", "Inter", "Helvetica Neue",
+    sans-serif;
+  line-height: 1.6;
 }
 
-.heading-font {
-  font-family: "Geist", sans-serif;
+.hero-display {
+  font-size: clamp(4.25rem, 11vw, 11rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--color-primary);
 }
 
-.glass-card {
-  background: rgba(251, 245, 239, 0.88);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(139, 109, 156, 0.28);
-  box-shadow: 0 4px 18px rgba(39, 39, 68, 0.04);
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+.section-heading {
+  font-size: clamp(2.15rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
 }
 
-.glass-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(73, 77, 126, 0.45);
-  box-shadow: 0 12px 28px rgba(39, 39, 68, 0.09);
+.stat-metric {
+  font-size: clamp(2.35rem, 4.5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.footer-contact-display {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+}
+
+.vertical-rail-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Arrow shift micro-interaction (design.md §6) */
+.cta-arrow-link .arrow-glyph {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+
+.cta-arrow-link:hover .arrow-glyph,
+.cta-arrow-link:focus-visible .arrow-glyph {
+  transform: translate(2px, -2px);
+}
+
+/* Portfolio-style card subtle zoom & overlay (design.md §5.6 & §6) */
+.editorial-card-media {
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-card:hover .editorial-card-media {
+  transform: scale(1.03);
+}
+
+/* Experience accordion transition (design.md §6) */
+.accordion-panel {
+  transition: opacity 300ms ease-in-out;
+}
+
+/* Subtle footer grid texture (design.md §5.9) */
+.footer-grid-bg {
+  background-color: var(--color-primary);
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* High-contrast grayscale cutout portrait treatment */
+.hero-portrait-fade {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, #000000 82%, transparent 100%);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--oil-indigo);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.footer-grid-bg a:focus-visible,
+.footer-grid-bg button:focus-visible,
+.dark-banner a:focus-visible {
+  outline: 2px solid var(--color-white);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glass-card,
-  .tab-btn {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cta-arrow-link .arrow-glyph,
+  .editorial-card-media,
+  .accordion-panel {
     transition: none;
   }
 
-  .glass-card:hover {
+  .editorial-card:hover .editorial-card-media {
     transform: none;
   }
 }
@@ -53,23 +136,20 @@ button:focus-visible {
 @media print {
   body {
     background: #ffffff !important;
-    color: #272744 !important;
-    padding: 0 !important;
+    color: #222222 !important;
   }
 
   .no-print {
     display: none !important;
   }
 
-  .section-block {
+  .accordion-panel {
     display: block !important;
+    opacity: 1 !important;
   }
 
-  .glass-card {
-    background: #fbf5ef !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-    border-color: #c69fa5 !important;
+  section,
+  article {
     break-inside: avoid;
   }
 }
